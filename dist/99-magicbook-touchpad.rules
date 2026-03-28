@@ -1,0 +1,6 @@
+# hidraw device permissions for TOPS0102 touchpad
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{name}=="*TOPS0102*", \
+    MODE="0660", GROUP="input", TAG+="systemd", ENV{SYSTEMD_WANTS}="magicbook-touchpad.service"
+
+# uinput permissions (allow daemon to run as non-root)
+KERNEL=="uinput", MODE="0660", GROUP="input", OPTIONS+="static_node=uinput"

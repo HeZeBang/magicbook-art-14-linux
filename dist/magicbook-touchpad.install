@@ -1,0 +1,33 @@
+post_install() {
+    udevadm control --reload-rules
+    udevadm trigger --subsystem-match=hidraw
+    udevadm trigger --subsystem-match=misc --attr-match=name=uinput
+    systemctl daemon-reload
+    echo ":: Enable the service with: systemctl enable --now magicbook-touchpad"
+}
+
+post_upgrade() {
+    udevadm control --reload-rules
+    udevadm trigger --subsystem-match=hidraw
+    udevadm trigger --subsystem-match=misc --attr-match=name=uinput
+    systemctl daemon-reload
+    if systemctl is-active --quiet magicbook-touchpad; then
+        systemctl restart magicbook-touchpad
+    fi
+}
+
+pre_remove() {
+    if systemctl is-active --quiet magicbook-touchpad; then
+        systemctl stop magicbook-touchpad
+    fi
+    if systemctl is-enabled --quiet magicbook-touchpad; then
+        systemctl disable magicbook-touchpad
+    fi
+}
+
+post_remove() {
+    udevadm control --reload-rules
+    udevadm trigger --subsystem-match=hidraw
+    udevadm trigger --subsystem-match=misc --attr-match=name=uinput
+    systemctl daemon-reload
+}

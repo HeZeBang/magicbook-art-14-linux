@@ -1,0 +1,22 @@
+# makepkg build/package dirs
+/src/
+/pkg/
+
+# Built package files
+*.pkg.tar.*
+*.tar.gz
+*.zip
+
+# Source files (if downloaded locally)
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.zip
+
+# Build logs and temporary files
+*.log
+*~
+*.bak
+
+# Other common files
+.SRCINFO

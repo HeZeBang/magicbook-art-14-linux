@@ -1,0 +1,43 @@
+[device]
+sensitivity = 1   # 0=low, 1=high
+vibration = 2     # 0=low, 1=medium, 2=high
+
+# Each gesture: enabled + mapped key code
+# key values are Linux input event code names (KEY_xxx)
+# Set enabled = false to disable a gesture
+
+[gestures.brightness_up]
+enabled = true
+key = "KEY_BRIGHTNESSUP"
+
+[gestures.brightness_down]
+enabled = true
+key = "KEY_BRIGHTNESSDOWN"
+
+[gestures.volume_up]
+enabled = true
+key = "KEY_VOLUMEUP"
+
+[gestures.volume_down]
+enabled = true
+key = "KEY_VOLUMEDOWN"
+
+[gestures.knuckle_screenshot]
+enabled = true
+key = "KEY_SYSRQ"
+
+[gestures.knuckle_screenrecord]
+enabled = true
+key = "KEY_F14"
+
+[gestures.corner_left]
+enabled = true
+key = "KEY_F15"
+
+[gestures.corner_right]
+enabled = true
+key = "KEY_F16"
+
+[gestures.two_finger_swipe]
+enabled = true
+key = "KEY_F17"

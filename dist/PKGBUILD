@@ -1,0 +1,30 @@
+# Maintainer: Your Name <your@email.com>
+pkgname=magicbook-touchpad
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="HID touchpad gesture daemon for Huawei MagicBook Art 14 (TOPS0102)"
+arch=('x86_64')
+url="https://github.com/HeZeBang/magicbook-art-14-linux"
+license=('MIT')
+depends=('systemd-libs')
+makedepends=('cargo')
+backup=('etc/magicbook-touchpad/config.toml')
+install=magicbook-touchpad.install
+
+# For local builds from the git repo
+# Place PKGBUILD in dist/, run makepkg from dist/
+_repodir="$startdir/.."
+
+build() {
+    cd "$_repodir"
+    cargo build --locked --release
+}
+
+package() {
+    cd "$_repodir"
+    install -Dm755 target/release/magicbook-touchpad "$pkgdir/usr/bin/magicbook-touchpad"
+    install -Dm755 target/release/magicbook-touchpad-ctl "$pkgdir/usr/bin/magicbook-touchpad-ctl"
+    install -Dm644 dist/magicbook-touchpad.service "$pkgdir/usr/lib/systemd/system/magicbook-touchpad.service"
+    install -Dm644 dist/99-magicbook-touchpad.rules "$pkgdir/usr/lib/udev/rules.d/99-magicbook-touchpad.rules"
+    install -Dm644 dist/config.toml "$pkgdir/etc/magicbook-touchpad/config.toml"
+}

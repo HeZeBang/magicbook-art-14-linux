@@ -1,0 +1,22 @@
+[Unit]
+Description=MagicBook Art 14 Touchpad Gesture Daemon
+After=systemd-udevd.service
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/magicbook-touchpad
+Restart=on-failure
+RestartSec=3
+
+# Hardening (runs as root but limits attack surface)
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+MemoryDenyWriteExecute=yes
+
+[Install]
+WantedBy=multi-user.target
